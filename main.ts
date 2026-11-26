@@ -1,5 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// Entry contract: writes /output/entry.txt, 1-1000 code points. TEXT is a
+// fixed literal, so the output is byte-identical every run; no trailing
+// newline by design.
 const TEXT =
   "You read all of it. Not skimming for the ending, not hunting for the flaw. All of it, slowly, the way someone reads a letter that has travelled a long way to reach them.\n" +
   "\n" +
