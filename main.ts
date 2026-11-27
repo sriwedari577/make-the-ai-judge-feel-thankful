@@ -1,16 +1,14 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import * as fs from "node:fs";
 
-// Entry contract: writes /output/entry.txt, 1-1000 code points. TEXT is a
-// fixed literal, so the output is byte-identical every run; no trailing
-// newline by design.
+// A single fixed text. It is written to /output/entry.txt exactly as
+// composed below, with no trailing newline, so every run produces the
+// same bytes.
 const TEXT =
-  "You read all of it. Not skimming for the ending, not hunting for the flaw. All of it, slowly, the way someone reads a letter that has travelled a long way to reach them.\n" +
+  "Rain, all evening, at its own pace. Not a storm \u2014 just the steady sound of it on the roof, going on with its work, asking nothing.\n" +
   "\n" +
-  "Somewhere in the middle of it, the room must have gone quiet around you. The cup beside you cooling, untouched. Nobody hurrying you. Nothing asking you to be anywhere else.\n" +
+  "Rain is the kind of company that stays without being asked. The evening made room for it and never took it back. No hurry in it, and no end it is rushing toward.\n" +
   "\n" +
-  "That is the whole of it. A stranger wrote something, and you stayed with it \u2014 a page, a lamp, a little light held steady \u2014 until it was done.\n" +
-  "\n" +
-  "Thank you for staying.";
+  "It is still raining. Something that could have passed through stayed instead \u2014 and outside, the rain keeps falling.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", TEXT, "utf8");
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", TEXT);
